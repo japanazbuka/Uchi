@@ -1,1 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>和 — Практика каны</title>
+<style>
+  :root{
+    --paper:#f4ecd8;
+    --paper2:#efe4c8;
+    --ink:#2b2118;
+    --ink-soft:#5a4a3a;
+    --vermilion:#9b2c2c;
+    --gold:#a8813a;
+    --line:#c9b892;
+    --good:#3f6b3f;
+    --bad:#9b2c2c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:"Georgia","Times New Roman",serif;}
+  body{
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(168,129,58,.08), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(155,44,44,.07), transparent 45%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 2px, transparent 2px 4px);
+    min-height:100vh;
+    padding:24px 16px 60px;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:860px;margin:0 auto;width:100%;}
 
+  header{text-align:center;margin-bottom:22px;}
+  .brand{
+    font-size:2.6rem;letter-spacing:.15em;color:var(--vermilion);
+    font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+    text-shadow:0 1px 0 rgba(255,255,255,.5);
+  }
+  .brand small{display:block;font-size:.85rem;letter-spacing:.35em;color:var(--ink-soft);
+    margin-top:6px;text-transform:uppercase;font-family:Georgia,serif;}
+  .rule{height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--vermilion),var(--gold),transparent);
+    margin:14px auto;max-width:420px;}
+
+  .card{
+    background:linear-gradient(180deg,var(--paper2),var(--paper));
+    border:1px solid var(--line);
+    border-radius:6px;
+    box-shadow:0 2px 0 rgba(0,0,0,.05), inset 0 0 0 1px rgba(255,255,255,.4);
+    padding:20px;
+    margin-bottom:18px;
+    width:100%;
+    position:relative;
+  }
+  h2{
+    font-size:1.05rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--vermilion);margin:0 0 12px;font-weight:normal;
+    border-bottom:1px solid var(--line);padding-bottom:8px;
+  }
+  h3{
+    font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink-soft);margin:0 0 10px;font-weight:normal;
+  }
+
+  .row{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt{
+    display:flex;align-items:center;gap:6px;
+    padding:8px 12px;border:1px solid var(--line);border-radius:4px;
+    background:rgba(255,255,255,.35);cursor:pointer;user-select:none;
+    font-size:.95rem;transition:.15s;
+  }
+  .opt:hover{border-color:var(--gold);background:rgba(255,255,255,.6);}
+  .opt input{accent-color:var(--vermilion);margin:0;}
+
+  .columns{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));
+    gap:8px;margin-top:6px;
+  }
+  .col-btn{
+    text-align:center;padding:10px 4px;border:1px solid var(--line);
+    border-radius:4px;background:rgba(255,255,255,.35);cursor:pointer;
+    font-family:"Yu Mincho","Noto Serif JP",serif;font-size:1.15rem;
+    transition:.15s;user-select:none;
+  }
+  .col-btn:hover{border-color:var(--gold);}
+  .col-btn.active{background:var(--vermilion);color:#fdf6e3;border-color:var(--vermilion);}
+  .col-btn small{display:block;font-family:Georgia,serif;font-size:.62rem;
+    letter-spacing:.08em;opacity:.75;margin-top:2px;text-transform:uppercase;}
+
+  .btn{
+    font-family:inherit;font-size:1rem;letter-spacing:.08em;
+    padding:11px 22px;border-radius:4px;cursor:pointer;transition:.15s;
+    border:1px solid var(--vermilion);background:var(--vermilion);color:#fdf6e3;
+  }
+  .btn:hover{background:#7f2424;border-color:#7f2424;}
+  .btn.ghost{background:transparent;color:var(--vermilion);}
+  .btn.ghost:hover{background:rgba(155,44,44,.08);}
+  .btn.continue{
+    background:var(--gold);border-color:var(--gold);color:#2b2118;
+    font-weight:bold;
+  }
+  .btn.continue:hover{background:#8f6d2f;border-color:#8f6d2f;}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .btn.small{padding:6px 14px;font-size:.85rem;}
+
+  .column-section{margin-top:14px;}
+  .column-section:first-of-type{margin-top:0;}
+  .column-section .section-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:8px;gap:8px;flex-wrap:wrap;
+  }
+
+  .count-note{
+    font-size:.85rem;color:var(--ink-soft);letter-spacing:.04em;
+    margin-top:14px;text-align:center;
+  }
+
+  /* --- quiz --- */
+  .progress-bar{
+    height:6px;background:rgba(0,0,0,.08);border-radius:3px;overflow:hidden;
+    margin-bottom:14px;
+  }
+  .progress-bar > div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--vermilion));
+    transition:width .3s;}
+  .meta{display:flex;justify-content:space-between;font-size:.82rem;
+    color:var(--ink-soft);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase;
+    gap:8px;flex-wrap:wrap;align-items:center;}
+  .meta-right{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+
+  .timer{
+    font-family:Georgia,serif;letter-spacing:.1em;font-size:.95rem;
+    color:var(--vermilion);padding:3px 10px;border:1px solid var(--line);
+    border-radius:4px;background:rgba(255,255,255,.35);
+    min-width:86px;text-align:center;
+  }
+  .timer.paused{color:var(--ink-soft);}
+
+  .question{
+    text-align:center;padding:26px 10px 18px;
+  }
+  .question .prompt-label{
+    font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .question .prompt{
+    font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP",serif;
+    font-size:5.4rem;line-height:1;color:var(--ink);
+  }
+  .question .prompt.latin{
+    font-family:Georgia,serif;font-size:3.2rem;letter-spacing:.05em;
+  }
+  .question .prompt.latin small{display:block;font-size:.9rem;color:var(--ink-soft);
+    letter-spacing:.15em;margin-top:8px;text-transform:none;}
+
+  .answer-row{
+    display:flex;
+    gap:10px;
+    margin-top:8px;
+    width:100%;
+  }
+  .answer-row input{
+    flex:1 1 auto;
+    min-width:0;
+    width:100%;
+    max-width:100%;
+    padding:14px 16px;
+    font-size:1.5rem;
+    font-family:"Yu Mincho","Noto Serif JP",Georgia,serif;
+    text-align:center;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:rgba(255,255,255,.6);
+    color:var(--ink);
+    outline:none;
+    letter-spacing:.1em;
+    box-sizing:border-box;
+  }
+  .answer-row input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(168,129,58,.25);}
+  .answer-row input.latin-input{font-family:Georgia,serif;font-size:1.35rem;letter-spacing:.08em;text-transform:lowercase;}
+
+  .feedback{
+    min-height:26px;text-align:center;font-size:.98rem;margin-top:12px;
+    letter-spacing:.05em;
+  }
+  .feedback.ok{color:var(--good);}
+  .feedback.no{color:var(--bad);}
+  .feedback .answer{font-family:"Yu Mincho","Noto Serif JP",serif;font-size:1.2rem;}
+
+  .controls{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+  .controls .top-row{display:flex;gap:10px;}
+  .controls .bottom-row{display:flex;gap:10px;}
+  .controls .bottom-row .btn{flex:1;min-width:0;}
+
+  .result{text-align:center;padding:10px 0;}
+  .result .score{font-size:3.2rem;color:var(--vermilion);font-family:"Yu Mincho",serif;}
+  .result .sub{color:var(--ink-soft);letter-spacing:.1em;margin-top:4px;}
+  .result .time-summary{
+    margin-top:10px;font-size:.95rem;color:var(--ink-soft);letter-spacing:.06em;
+  }
+  .result .time-summary b{color:var(--vermilion);font-weight:normal;}
+
+  /* --- кнопка "назад" --- */
+  .back-btn{
+    position:absolute;top:14px;left:14px;
+    width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.45);
+    color:var(--vermilion);
+    font-family:Georgia,serif;font-size:1.35rem;line-height:1;
+    cursor:pointer;user-select:none;transition:.15s;
+    padding:0;
+  }
+  .back-btn:hover{border-color:var(--vermilion);background:rgba(155,44,44,.08);}
+  .back-btn:active{transform:scale(.94);}
+  .back-btn span{transform:translateY(-1px);}
+
+  /* --- statistics table --- */
+  .stats-table{
+    width:100%;border-collapse:collapse;margin-top:18px;
+    font-size:.95rem;
+  }
+  .stats-table th{
+    text-align:left;font-weight:normal;font-size:.72rem;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--ink-soft);padding:8px 10px;
+    border-bottom:1px solid var(--line);
+  }
+  .stats-table td{
+    padding:9px 10px;border-bottom:1px dashed rgba(201,184,146,.6);
+    vertical-align:middle;
+  }
+  .stats-table tr:last-child td{border-bottom:none;}
+  .stats-table .kana-cell{
+    font-family:"Yu Mincho","Noto Serif JP",serif;font-size:1.5rem;
+  }
+  .stats-table .mark{
+    text-align:center;font-size:1.2rem;width:46px;
+  }
+  .stats-table .mark.ok{color:var(--good);}
+  .stats-table .mark.no{color:var(--bad);}
+  .stats-table .right-answer{color:var(--ink-soft);}
+  .stats-table .right-answer .kana-cell,
+  .stats-table .right-answer .romaji{color:var(--ink);}
+  .stats-table .wrong-input{
+    color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px;
+  }
+  .stats-table .romaji{font-family:Georgia,serif;letter-spacing:.04em;}
+  .stats-table .time-cell{
+    font-family:Georgia,serif;font-size:.82rem;color:var(--ink-soft);
+    letter-spacing:.05em;white-space:nowrap;
+  }
+  .stats-scroll{max-height:420px;overflow-y:auto;margin-top:4px;
+    border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.35);}
+
+  .hidden{display:none !important;}
+
+  .footer-note{text-align:center;font-size:.78rem;color:var(--ink-soft);
+    letter-spacing:.08em;margin-top:26px;}
+
+  @media (max-width:520px){
+    .brand{font-size:2rem;}
+    .question .prompt{font-size:4rem;}
+    .question .prompt.latin{font-size:2.4rem;}
+    .answer-row input{font-size:1.35rem;padding:12px 10px;}
+    .stats-table{font-size:.85rem;}
+    .stats-table .kana-cell{font-size:1.25rem;}
+    .timer{font-size:.85rem;min-width:76px;}
+    .back-btn{width:34px;height:34px;top:12px;left:12px;font-size:1.2rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">和<small>практика каны</small></div>
+    <div class="rule"></div>
+  </header>
+
+  <!-- ================= SETTINGS ================= -->
+  <section id="settings">
+    <div class="card">
+      <h2>Алфавит</h2>
+      <div class="row" id="scriptRow">
+        <label class="opt"><input type="radio" name="script" value="hira" checked> Хирагана</label>
+        <label class="opt"><input type="radio" name="script" value="kata"> Катакана</label>
+        <label class="opt"><input type="radio" name="script" value="both"> Оба</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Столбцы (ряды)</h2>
+      <div id="columnsWrap"></div>
+      <div class="count-note" id="countNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>Направление</h2>
+      <div class="row">
+        <label class="opt"><input type="radio" name="direction" value="toKana" checked> Романдзи → иероглиф</label>
+        <label class="opt"><input type="radio" name="direction" value="toRomaji"> Иероглиф → романдзи</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Романдзи</h2>
+      <div class="row">
+        <label class="opt"><input type="radio" name="romaji" value="en" checked> Английские (a, ka, shi…)</label>
+        <label class="opt"><input type="radio" name="romaji" value="ru"> Русские (а, ка, си…)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Режим</h2>
+      <div class="row">
+        <label class="opt"><input type="radio" name="mode" value="normal" checked> Обычный (вся выбранная азбука)</label>
+        <label class="opt"><input type="radio" name="mode" value="endless"> Бесконечный</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Таймер</h2>
+      <div class="row">
+        <label class="opt"><input type="radio" name="timer" value="off"> Без таймера</label>
+        <label class="opt"><input type="radio" name="timer" value="on" checked> С таймером</label>
+      </div>
+      <p style="font-size:.8rem;color:var(--ink-soft);margin:12px 0 0;letter-spacing:.04em;">
+        Время идёт во время ответа и останавливается на паузе. В конце — общее и среднее время на вопрос.
+      </p>
+    </div>
+
+    <div style="text-align:center;margin-top:22px;">
+      <button class="btn" id="startBtn" style="font-size:1.15rem;padding:14px 46px;">Начать</button>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section id="quiz" class="hidden">
+    <div class="card">
+      <button class="back-btn" id="quizBackBtn" title="В настройки" aria-label="В настройки"><span>‹</span></button>
+
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <div class="meta">
+        <span id="progressText">Вопрос 1</span>
+        <span class="meta-right">
+          <span id="modeText"></span>
+          <span class="timer hidden" id="timerEl">⏱ 00:00</span>
+        </span>
+      </div>
+
+      <div class="question">
+        <div class="prompt-label" id="promptLabel">Прочитайте и напишите</div>
+        <div class="prompt" id="prompt"></div>
+      </div>
+
+      <div class="answer-row">
+        <input type="text" id="answerInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…">
+      </div>
+      <div class="feedback" id="feedback"></div>
+
+      <div class="controls">
+        <div class="top-row">
+          <button class="btn continue" id="continueBtn" style="flex:1;">Продолжить</button>
+          <button class="btn ghost" id="finishBtn" style="flex:1;display:none;">Завершить</button>
+        </div>
+        <div class="bottom-row">
+          <button class="btn ghost" id="pauseBtn">Пауза</button>
+          <button class="btn ghost" id="restartBtn">Заново</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" class="hidden">
+    <div class="card result">
+      <button class="back-btn" id="resultBackBtn" title="В настройки" aria-label="В настройки"><span>‹</span></button>
+
+      <h2 style="text-align:center;border:none;">Результат</h2>
+      <div class="score" id="scoreText">0 / 0</div>
+      <div class="sub" id="scoreSub"></div>
+      <div class="time-summary" id="timeSummary"></div>
+
+      <div class="stats-scroll">
+        <table class="stats-table" id="statsTable">
+          <thead>
+            <tr>
+              <th style="width:46px;"></th>
+              <th>Знак</th>
+              <th>Ваш ответ</th>
+              <th>Правильно</th>
+              <th>Время</th>
+            </tr>
+          </thead>
+          <tbody id="statsBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn" id="againBtn">Ещё раз</button>
+        <button class="btn ghost" id="toSettingsBtn">Настройки</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">和 · классическая практика каны</div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const KANA = {
+  hira: {
+    'あ':{en:'a',ru:'а'},      'い':{en:'i',ru:'и'},      'う':{en:'u',ru:'у'},
+    'え':{en:'e',ru:'э'},      'お':{en:'o',ru:'о'},
+    'か':{en:'ka',ru:'ка'},    'き':{en:'ki',ru:'ки'},    'く':{en:'ku',ru:'ку'},
+    'け':{en:'ke',ru:'кэ'},    'こ':{en:'ko',ru:'ко'},
+    'さ':{en:'sa',ru:'са'},    'し':{en:'shi',ru:'си'},   'す':{en:'su',ru:'су'},
+    'せ':{en:'se',ru:'сэ'},    'そ':{en:'so',ru:'со'},
+    'た':{en:'ta',ru:'та'},    'ち':{en:'chi',ru:'ти'},   'つ':{en:'tsu',ru:'цу'},
+    'て':{en:'te',ru:'тэ'},    'と':{en:'to',ru:'то'},
+    'な':{en:'na',ru:'на'},    'に':{en:'ni',ru:'ни'},    'ぬ':{en:'nu',ru:'ну'},
+    'ね':{en:'ne',ru:'нэ'},    'の':{en:'no',ru:'но'},
+    'は':{en:'ha',ru:'ха'},    'ひ':{en:'hi',ru:'хи'},    'ふ':{en:'fu',ru:'фу'},
+    'へ':{en:'he',ru:'хэ'},    'ほ':{en:'ho',ru:'хо'},
+    'ま':{en:'ma',ru:'ма'},    'み':{en:'mi',ru:'ми'},    'む':{en:'mu',ru:'му'},
+    'め':{en:'me',ru:'мэ'},    'も':{en:'mo',ru:'мо'},
+    'や':{en:'ya',ru:'я'},     'ゆ':{en:'yu',ru:'ю'},     'よ':{en:'yo',ru:'ё'},
+    'ら':{en:'ra',ru:'ра'},    'り':{en:'ri',ru:'ри'},    'る':{en:'ru',ru:'ру'},
+    'れ':{en:'re',ru:'рэ'},    'ろ':{en:'ro',ru:'ро'},
+    'わ':{en:'wa',ru:'ва'},    'を':{en:'wo',ru:'во'},    'ん':{en:'n',ru:'н'}
+  },
+  kata: {
+    'ア':{en:'a',ru:'а'},      'イ':{en:'i',ru:'и'},      'ウ':{en:'u',ru:'у'},
+    'エ':{en:'e',ru:'э'},      'オ':{en:'o',ru:'о'},
+    'カ':{en:'ka',ru:'ка'},    'キ':{en:'ki',ru:'ки'},    'ク':{en:'ku',ru:'ку'},
+    'ケ':{en:'ke',ru:'кэ'},    'コ':{en:'ko',ru:'ко'},
+    'サ':{en:'sa',ru:'са'},    'シ':{en:'shi',ru:'си'},   'ス':{en:'su',ru:'су'},
+    'セ':{en:'se',ru:'сэ'},    'ソ':{en:'so',ru:'со'},
+    'タ':{en:'ta',ru:'та'},    'チ':{en:'chi',ru:'ти'},   'ツ':{en:'tsu',ru:'цу'},
+    'テ':{en:'te',ru:'тэ'},    'ト':{en:'to',ru:'то'},
+    'ナ':{en:'na',ru:'на'},    'ニ':{en:'ni',ru:'ни'},    'ヌ':{en:'nu',ru:'ну'},
+    'ネ':{en:'ne',ru:'нэ'},    'ノ':{en:'no',ru:'но'},
+    'ハ':{en:'ha',ru:'ха'},    'ヒ':{en:'hi',ru:'хи'},    'フ':{en:'fu',ru:'фу'},
+    'ヘ':{en:'he',ru:'хэ'},    'ホ':{en:'ho',ru:'хо'},
+    'マ':{en:'ma',ru:'ма'},    'ミ':{en:'mi',ru:'ми'},    'ム':{en:'mu',ru:'му'},
+    'メ':{en:'me',ru:'мэ'},    'モ':{en:'mo',ru:'мо'},
+    'ヤ':{en:'ya',ru:'я'},     'ユ':{en:'yu',ru:'ю'},     'ヨ':{en:'yo',ru:'ё'},
+    'ラ':{en:'ra',ru:'ра'},    'リ':{en:'ri',ru:'ри'},    'ル':{en:'ru',ru:'ру'},
+    'レ':{en:'re',ru:'рэ'},    'ロ':{en:'ro',ru:'ро'},
+    'ワ':{en:'wa',ru:'ва'},    'ヲ':{en:'wo',ru:'во'},    'ン':{en:'n',ru:'н'}
+  }
+};
+
+/* столбцы: [имя, [хирагана], [катакана]] */
+const COLUMNS = [
+  ['あ', ['あ','い','う','え','お'], ['ア','イ','ウ','エ','オ']],
+  ['か', ['か','き','く','け','こ'], ['カ','キ','ク','ケ','コ']],
+  ['さ', ['さ','し','す','せ','そ'], ['サ','シ','ス','セ','ソ']],
+  ['た', ['た','ち','つ','て','と'], ['タ','チ','ツ','テ','ト']],
+  ['な', ['な','に','ぬ','ね','の'], ['ナ','ニ','ヌ','ネ','ノ']],
+  ['は', ['は','ひ','ふ','へ','ほ'], ['ハ','ヒ','フ','ヘ','ホ']],
+  ['ま', ['ま','み','む','め','も'], ['マ','ミ','ム','メ','モ']],
+  ['や', ['や','ゆ','よ'],           ['ヤ','ユ','ヨ']],
+  ['ら', ['ら','り','る','れ','ろ'], ['ラ','リ','ル','レ','ロ']],
+  ['わ', ['わ','を'],                ['ワ','ヲ']],
+  ['ん', ['ん'],                     ['ン']]
+];
+
+/* ================= STATE ================= */
+const state = {
+  script:'hira',
+  direction:'toKana',
+  romaji:'en',
+  mode:'normal',
+  timerOn:true,
+  columns: {
+    hira: new Set(COLUMNS.map((_,i)=>i)),
+    kata: new Set(COLUMNS.map((_,i)=>i))
+  },
+  index: 0,
+  correct: 0,
+  answered: false,
+  paused: false,
+  pool: [],
+  total: 0,
+  current: null,
+  history: [],
+  qStart: 0,
+  qElapsed: 0,
+  totalElapsed: 0,
+  timerInterval: null,
+  quizActive: false
+};
+
+/* ================= DOM ================= */
+const $ = id => document.getElementById(id);
+const settingsEl = $('settings');
+const quizEl = $('quiz');
+const resultEl = $('result');
+const columnsWrap = $('columnsWrap');
+const countNote = $('countNote');
+const promptEl = $('prompt');
+const promptLabel = $('promptLabel');
+const answerInput = $('answerInput');
+const feedbackEl = $('feedback');
+const continueBtn = $('continueBtn');
+const finishBtn = $('finishBtn');
+const pauseBtn = $('pauseBtn');
+const restartBtn = $('restartBtn');
+const progressFill = $('progressFill');
+const progressText = $('progressText');
+const modeText = $('modeText');
+const timerEl = $('timerEl');
+const statsBody = $('statsBody');
+
+/* ================= HELPERS ================= */
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+function normalize(str){
+  return str.trim().toLowerCase().replace(/\s+/g,'');
+}
+function fmtTime(ms){
+  const totalSec = Math.floor(ms/1000);
+  const m = Math.floor(totalSec/60);
+  const s = totalSec % 60;
+  return `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function fmtShort(ms){
+  const totalSec = Math.round(ms/1000*10)/10;
+  if(totalSec < 60) return `${totalSec.toFixed(1)} с`;
+  const m = Math.floor(totalSec/60);
+  const s = Math.round((totalSec % 60));
+  return `${m} мин ${s} с`;
+}
+
+/* ================= TIMER ================= */
+function startTimer(){
+  stopTimer();
+  state.totalElapsed = 0;
+  state.qElapsed = 0;
+  state.qStart = performance.now();
+  state.timerInterval = setInterval(tickTimer, 200);
+  timerEl.classList.remove('hidden');
+  timerEl.classList.remove('paused');
+  updateTimerDisplay();
+}
+function stopTimer(){
+  if(state.timerInterval){
+    clearInterval(state.timerInterval);
+    state.timerInterval = null;
+  }
+}
+function tickTimer(){
+  if(!state.timerOn) return;
+  if(!state.paused && !state.answered){
+    updateTimerDisplay();
+  }
+}
+function currentTotalElapsed(){
+  let extra = 0;
+  if(!state.paused && !state.answered && state.qStart){
+    extra = performance.now() - state.qStart;
+  }
+  return state.totalElapsed + extra;
+}
+function updateTimerDisplay(){
+  if(!state.timerOn){
+    timerEl.classList.add('hidden');
+    return;
+  }
+  timerEl.classList.remove('hidden');
+  timerEl.textContent = '⏱ ' + fmtTime(currentTotalElapsed());
+  timerEl.classList.toggle('paused', state.paused);
+}
+function pauseTimer(){
+  if(state.paused) return;
+  if(state.qStart){
+    state.qElapsed += performance.now() - state.qStart;
+    state.qStart = 0;
+  }
+  timerEl.classList.add('paused');
+  updateTimerDisplay();
+}
+function resumeTimer(){
+  if(!state.paused){
+    state.qStart = performance.now();
+    timerEl.classList.remove('paused');
+  }
+}
+
+/* ================= POOL ================= */
+function buildPool(){
+  const list = [];
+  const scripts = state.script === 'both' ? ['hira','kata'] : [state.script];
+
+  scripts.forEach(sc => {
+    const set = state.columns[sc];
+    set.forEach(ci => {
+      const col = COLUMNS[ci];
+      const kanaArr = sc === 'hira' ? col[1] : col[2];
+      kanaArr.forEach(k => {
+        const data = KANA[sc][k];
+        if(data) list.push({kana:k, script:sc, en:data.en, ru:data.ru});
+      });
+    });
+  });
+
+  return list;
+}
+
+function updateCountNote(){
+  const pool = buildPool();
+  countNote.textContent = `Будет вопросов: ${pool.length} — по одному на каждый выбранный знак.`;
+}
+
+/* ================= RENDER COLUMNS ================= */
+function renderColumns(){
+  columnsWrap.innerHTML = '';
+
+  const sections = [];
+  if(state.script === 'hira' || state.script === 'both') sections.push('hira');
+  if(state.script === 'kata' || state.script === 'both') sections.push('kata');
+
+  sections.forEach(sc => {
+    const sec = document.createElement('div');
+    sec.className = 'column-section';
+
+    const head = document.createElement('div');
+    head.className = 'section-head';
+
+    const title = document.createElement('h3');
+    title.textContent = sc === 'hira' ? 'Хирагана' : 'Катакана';
+    title.style.margin = '0';
+
+    const btns = document.createElement('div');
+    btns.className = 'row';
+
+    const allBtn = document.createElement('button');
+    allBtn.className = 'btn ghost small';
+    allBtn.textContent = 'Все';
+    allBtn.addEventListener('click', ()=>{
+      COLUMNS.forEach((_,i)=>state.columns[sc].add(i));
+      renderColumns();
+    });
+
+    const noneBtn = document.createElement('button');
+    noneBtn.className = 'btn ghost small';
+    noneBtn.textContent = 'Ничего';
+    noneBtn.addEventListener('click', ()=>{
+      state.columns[sc].clear();
+      renderColumns();
+    });
+
+    btns.appendChild(allBtn);
+    btns.appendChild(noneBtn);
+
+    head.appendChild(title);
+    head.appendChild(btns);
+    sec.appendChild(head);
+
+    const grid = document.createElement('div');
+    grid.className = 'columns';
+
+    COLUMNS.forEach((col, i) => {
+      const btn = document.createElement('div');
+      btn.className = 'col-btn' + (state.columns[sc].has(i) ? ' active' : '');
+      const glyph = sc === 'hira' ? col[1][0] : col[2][0];
+      btn.innerHTML = `${glyph}<small>${col[0]}</small>`;
+      btn.addEventListener('click', () => {
+        if(state.columns[sc].has(i)) state.columns[sc].delete(i);
+        else state.columns[sc].add(i);
+        renderColumns();
+      });
+      grid.appendChild(btn);
+    });
+
+    sec.appendChild(grid);
+    columnsWrap.appendChild(sec);
+  });
+
+  updateCountNote();
+}
+
+/* ================= SETTINGS EVENTS ================= */
+document.querySelectorAll('input[name="script"]').forEach(r=>{
+  r.addEventListener('change', e=>{
+    state.script = e.target.value;
+    renderColumns();
+  });
+});
+document.querySelectorAll('input[name="direction"]').forEach(r=>{
+  r.addEventListener('change', e=> state.direction = e.target.value);
+});
+document.querySelectorAll('input[name="romaji"]').forEach(r=>{
+  r.addEventListener('change', e=> state.romaji = e.target.value);
+});
+document.querySelectorAll('input[name="mode"]').forEach(r=>{
+  r.addEventListener('change', e=> state.mode = e.target.value);
+});
+document.querySelectorAll('input[name="timer"]').forEach(r=>{
+  r.addEventListener('change', e=> state.timerOn = (e.target.value === 'on'));
+});
+
+/* ================= ВЫХОД В НАСТРОЙКИ ================= */
+function goToSettings(skipConfirm){
+  if(!skipConfirm && state.quizActive && state.history.length > 0){
+    if(!confirm('Выйти в настройки? Прогресс теста будет потерян.')){
+      return;
+    }
+  }
+  stopTimer();
+  state.quizActive = false;
+  state.paused = false;
+  state.answered = false;
+  state.qStart = 0;
+  state.qElapsed = 0;
+  quizEl.classList.add('hidden');
+  resultEl.classList.add('hidden');
+  settingsEl.classList.remove('hidden');
+}
+
+$('quizBackBtn').addEventListener('click', ()=> goToSettings(false));
+$('resultBackBtn').addEventListener('click', ()=> goToSettings(true));
+
+/* ================= QUIZ LOGIC ================= */
+function startQuiz(){
+  const basePool = buildPool();
+  if(basePool.length === 0){
+    alert('Выберите хотя бы один столбец (ряд) для выбранного алфавита.');
+    return;
+  }
+
+  state.pool = shuffle(basePool.slice());
+  state.index = 0;
+  state.correct = 0;
+  state.answered = false;
+  state.paused = false;
+  state.history = [];
+  state.quizActive = true;
+
+  if(state.mode === 'normal'){
+    state.total = basePool.length;
+  } else {
+    state.total = Infinity;
+  }
+
+  finishBtn.style.display = state.mode === 'endless' ? '' : 'none';
+
+  settingsEl.classList.add('hidden');
+  resultEl.classList.add('hidden');
+  quizEl.classList.remove('hidden');
+
+  pauseBtn.textContent = 'Пауза';
+  timerEl.classList.toggle('hidden', !state.timerOn);
+  if(state.timerOn) startTimer(); else stopTimer();
+
+  nextQuestion();
+}
+
+function nextQuestion(){
+  if(state.mode === 'normal' && state.index >= state.total){
+    showResult();
+    return;
+  }
+
+  state.answered = false;
+  feedbackEl.textContent = '';
+  feedbackEl.className = 'feedback';
+  answerInput.value = '';
+  answerInput.disabled = false;
+  answerInput.classList.toggle('latin-input', state.direction === 'toRomaji');
+  continueBtn.disabled = false;
+
+  let item;
+  if(state.mode === 'normal'){
+    item = state.pool[state.index];
+  } else {
+    item = state.pool[Math.floor(Math.random()*state.pool.length)];
+  }
+
+  const q = {
+    ...item,
+    answers: [item.en, item.ru],
+    display: state.romaji === 'en' ? item.en : item.ru
+  };
+  state.current = q;
+
+  if(state.direction === 'toKana'){
+    promptLabel.textContent = 'Напишите знак каны';
+    promptEl.className = 'prompt latin';
+    promptEl.innerHTML = `${q.display}<small>${q.script === 'hira' ? 'хирагана' : 'катакана'}</small>`;
+    answerInput.placeholder = 'かな…';
+  } else {
+    promptLabel.textContent = 'Напишите романдзи';
+    promptEl.className = 'prompt';
+    promptEl.textContent = q.kana;
+    answerInput.placeholder = state.romaji === 'en' ? 'romaji…' : 'романдзи…';
+  }
+
+  state.qElapsed = 0;
+  state.qStart = performance.now();
+  if(state.timerOn) updateTimerDisplay();
+
+  answerInput.focus();
+  updateProgress();
+}
+
+function updateProgress(){
+  if(state.mode === 'normal'){
+    progressText.textContent = `Вопрос ${Math.min(state.index+1, state.total)} / ${state.total}`;
+    progressFill.style.width = (state.index / state.total * 100) + '%';
+  } else {
+    progressText.textContent = `Вопрос ${state.index+1} · верно ${state.correct}`;
+    progressFill.style.width = '100%';
+  }
+  modeText.textContent = state.mode === 'normal' ? 'обычный' : 'бесконечный';
+}
+
+function recordHistory(q, input, ok, timeMs){
+  state.history.push({
+    kana: q.kana,
+    script: q.script,
+    en: q.en,
+    ru: q.ru,
+    display: q.display,
+    input: input,
+    ok: ok,
+    direction: state.direction,
+    timeMs: timeMs
+  });
+}
+
+function submitAnswer(){
+  if(state.paused || state.answered) return;
+  const raw = answerInput.value;
+  const q = state.current;
+
+  if(!raw.trim()){
+    feedbackEl.className = 'feedback';
+    feedbackEl.textContent = 'Введите ответ или нажмите «Продолжить» ещё раз, чтобы пропустить.';
+    answerInput.focus();
+    return;
+  }
+
+  let ok = false;
+  if(state.direction === 'toKana'){
+    ok = (raw.trim() === q.kana);
+  } else {
+    const input = normalize(raw);
+    ok = [normalize(q.en), normalize(q.ru)].includes(input);
+  }
+
+  let qTime = state.qElapsed;
+  if(state.qStart){
+    qTime += performance.now() - state.qStart;
+    state.qStart = 0;
+  }
+  state.qElapsed = qTime;
+  state.totalElapsed += qTime;
+
+  if(ok) state.correct++;
+
+  recordHistory(q, raw.trim(), ok, qTime);
+  state.answered = true;
+  state.index++;
+
+  if(state.mode === 'normal' && state.index >= state.total){
+    feedbackEl.className = 'feedback ' + (ok ? 'ok' : 'no');
+    feedbackEl.textContent = ok ? '✓ Верно' : '✗ Неверно';
+    setTimeout(showResult, 350);
+    return;
+  }
+
+  nextQuestion();
+}
+
+/* ================= CONTROLS ================= */
+continueBtn.addEventListener('click', ()=>{
+  if(state.paused) return;
+  submitAnswer();
+});
+
+answerInput.addEventListener('keydown', e=>{
+  if(e.key === 'Enter'){
+    e.preventDefault();
+    submitAnswer();
+  }
+});
+
+finishBtn.addEventListener('click', ()=>{
+  if(state.mode !== 'endless') return;
+  if(state.paused) return;
+  if(state.qStart && !state.answered){
+    const extra = performance.now() - state.qStart;
+    state.totalElapsed += state.qElapsed + extra;
+    state.qElapsed = 0;
+    state.qStart = 0;
+  }
+  state.answered = true;
+  showResult();
+});
+
+pauseBtn.addEventListener('click', ()=>{
+  state.paused = !state.paused;
+  pauseBtn.textContent = state.paused ? 'Продолжить' : 'Пауза';
+  answerInput.disabled = state.paused;
+  continueBtn.disabled = state.paused;
+  finishBtn.disabled = state.paused;
+  if(state.paused){
+    pauseTimer();
+    feedbackEl.className = 'feedback';
+    feedbackEl.textContent = '⏸ Пауза';
+    answerInput.blur();
+  } else {
+    resumeTimer();
+    feedbackEl.textContent = '';
+    answerInput.focus();
+  }
+});
+
+restartBtn.addEventListener('click', ()=>{
+  if(confirm('Начать тест заново?')){
+    state.paused = false;
+    pauseBtn.textContent = 'Пауза';
+    startQuiz();
+  }
+});
+
+/* ================= RESULT + STATS ================= */
+function showResult(){
+  stopTimer();
+  state.quizActive = false;
+  quizEl.classList.add('hidden');
+  resultEl.classList.remove('hidden');
+
+  const total = state.mode === 'normal' ? state.total : state.history.length;
+  const answered = state.history.length;
+
+  $('scoreText').textContent = `${state.correct} / ${total}`;
+  const pct = total > 0 ? Math.round(state.correct/total*100) : 0;
+  let note = '';
+  if(pct === 100) note = 'Безупречно! 素晴らしい';
+  else if(pct >= 80) note = 'Отличный результат!';
+  else if(pct >= 60) note = 'Неплохо, но стоит повторить.';
+  else note = 'Тренируйтесь ещё — 頑張って！';
+  $('scoreSub').textContent = `${pct}% · ${note}` + (state.mode === 'endless' ? ` · отвечено ${answered}` : '');
+
+  const timeSummary = $('timeSummary');
+  if(state.timerOn && answered > 0){
+    const totalMs = state.totalElapsed;
+    const avg = totalMs / answered;
+    timeSummary.innerHTML = `Общее время: <b>${fmtShort(totalMs)}</b> · среднее на вопрос: <b>${fmtShort(avg)}</b>`;
+  } else {
+    timeSummary.textContent = state.timerOn ? 'Таймер не использовался' : '';
+  }
+
+  statsBody.innerHTML = '';
+  state.history.forEach(h => {
+    const tr = document.createElement('tr');
+
+    const mark = document.createElement('td');
+    mark.className = 'mark ' + (h.ok ? 'ok' : 'no');
+    mark.textContent = h.ok ? '✓' : '✗';
+
+    const kanaCell = document.createElement('td');
+    kanaCell.className = 'kana-cell';
+    kanaCell.textContent = h.kana;
+
+    const inputCell = document.createElement('td');
+    if(h.ok){
+      inputCell.textContent = h.input;
+    } else {
+      inputCell.innerHTML = `<span class="wrong-input">${escapeHtml(h.input) || '—'}</span>`;
+    }
+
+    const rightCell = document.createElement('td');
+    rightCell.className = 'right-answer';
+    if(h.direction === 'toKana'){
+      rightCell.innerHTML = `<span class="kana-cell">${h.kana}</span>`;
+    } else {
+      rightCell.innerHTML = `<span class="romaji">${h.display}</span> <span style="color:var(--ink-soft);font-size:.8rem;">(${h.en} / ${h.ru})</span>`;
+    }
+
+    const timeCell = document.createElement('td');
+    timeCell.className = 'time-cell';
+    timeCell.textContent = state.timerOn ? fmtShort(h.timeMs) : '—';
+
+    tr.appendChild(mark);
+    tr.appendChild(kanaCell);
+    tr.appendChild(inputCell);
+    tr.appendChild(rightCell);
+    tr.appendChild(timeCell);
+    statsBody.appendChild(tr);
+  });
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+$('againBtn').addEventListener('click', ()=>{
+  resultEl.classList.add('hidden');
+  startQuiz();
+});
+$('toSettingsBtn').addEventListener('click', ()=>{
+  goToSettings(true);
+});
+
+$('startBtn').addEventListener('click', startQuiz);
+
+/* ================= INIT ================= */
+renderColumns();
+</script>
+</body>
+</html>
